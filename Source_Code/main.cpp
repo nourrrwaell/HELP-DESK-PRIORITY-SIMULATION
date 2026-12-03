@@ -5,7 +5,7 @@
  * File: main.cpp
  * Main program file - Menu-driven interface
  * 
- * SKELETON VERSION - Function bodies are intentionally empty
+ * SKELETON VERSION - Function bodies are intentionally empt
  * Team members will implement their assigned functions
  */
 
