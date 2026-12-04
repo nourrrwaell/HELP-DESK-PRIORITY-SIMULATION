@@ -109,28 +109,30 @@ bool HelpDesk::removeAgent(int agentId) {
 
 // View specific request
 void HelpDesk::viewRequest(int requestId) {
-    // TODO:
-    // 1. Search in BST using requestTree.search()
-    // 2. If not found, display "Request not found"
-    // 3. If found, display all request details:
-    //    - Request ID
-    //    - Customer Name
-    //    - Issue Type
-    //    - Assigned Agent
-    //    - Status
-    //    - Created Time
-    //    - Resolved Time (if resolved)
+    ServiceRequest* r = requestTree.search(requestId);   // search in the BST
+    if (r == nullptr) {
+        cout << "  [!] Request #" << requestId << " not found.\n";
+        return;
+    }
+    cout << "\n--- Request #" << r->requestId << " ---\n";
+    cout << "  Customer    : " << r->customerName << "\n";
+    cout << "  Issue type  : " << r->issueType << "\n";
+    cout << "  Description : " << r->description << "\n";
+    cout << "  Priority    : " << r->priority << " (1=High, 2=Medium, 3=Low)\n";
+    cout << "  Status      : " << r->status << "\n";
+    if (r->assignedAgentId != -1) {
+        cout << "  Agent ID    : " << r->assignedAgentId << "\n";
+    }
+    cout << "  Created     : " << r->createdTime << "\n";
+    if (!r->resolvedTime.empty()) {
+        cout << "  Resolved    : " << r->resolvedTime << "\n";
+    }
 }
 
 // View all requests (sorted by ID)
 void HelpDesk::viewAllRequests() {
-    // TODO:
-    // 1. Check if BST is empty
-    // 2. If empty, display "No requests in system"
-    // 3. Display header
-    // 4. Call requestTree.inorderTraversal()
-}
-
+    cout << "\n--- All requests (" << requestTree.getCount() << ") ---\n";
+    requestTree.inorderTraversal();
 // View pending requests in queue
 void HelpDesk::viewPendingRequests() {
     // TODO:
@@ -145,9 +147,10 @@ void HelpDesk::viewEscalations() {
 
 // View all agents
 void HelpDesk::viewAllAgents() {
-    // TODO:
-    // Call agentList.displayAgents()
+    cout << "\n--- Agents (" << agentList.getCount() << ") ---\n";
+    agentList.displayAgents();
 }
+
 
 // Display system statistics
 void HelpDesk::displayStatistics() {
