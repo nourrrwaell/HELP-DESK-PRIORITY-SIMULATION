@@ -32,8 +32,6 @@ int getValidatedIntInput(const string& prompt, int min, int max);
 string getValidatedStringInput(const string& prompt);
 
 int main() {
-    // TODO: Complete main function
-    
     // 1. Display welcome message
     cout << "========================================" << endl;
     cout << "   Help Desk Priority Simulation" << endl;
@@ -44,26 +42,13 @@ int main() {
     // 2. Create HelpDesk object
     HelpDesk helpDesk;
 
-    // 3. Add some sample agents for testing (optional)
-    // helpDesk.addAgent(101, "Ahmed Ali", "Hardware", "ahmed@email.com", "0123456789");
-    // helpDesk.addAgent(102, "Sara Mohamed", "Software", "sara@email.com", "0123456788");
-    // helpDesk.addAgent(103, "Omar Hassan", "Network", "omar@email.com", "0123456787");
 
-    // 4. Main program loop
     int choice;
     bool running = true;
 
     while (running) {
-        // TODO:
-        // - Display main menu
-        // - Get user choice (with validation)
-        // - Use switch statement to handle choices
-        // - Call appropriate handler functions
-        // - Handle invalid input
-        // - Provide exit option
-        
         displayMainMenu();
-        choice = getValidatedIntInput("Enter your choice: ", 0, 9);
+        choice = getValidatedIntInput("Enter your choice: ", 0, 6);
 
         switch (choice) {
             case 1:
@@ -542,7 +527,28 @@ void clearInputBuffer() {
     cin.ignore(numeric_limits<streamsize>::max(), '\n');
 
 }
+/*
+ * Function: isAllDigits
+ * Purpose: Check that a text contains only the digits 0-9
+ */
+bool isAllDigits(const string& text) {
+    if (text.empty()) return false;
+    for (int i = 0; i < (int)text.size(); i++) {
+        if (text[i] < '0' || text[i] > '9') return false;
+    }
+    return true;
+}
 
+/*
+ * Function: looksLikeEmail
+ * Purpose: Check that a text looks like name@example.com
+ */
+bool looksLikeEmail(const string& text) {
+    if (text.find('@') == string::npos) return false;
+    if (text.find('.', text.find('@')) == string::npos) return false;
+    if (text.find(' ') != string::npos) return false;
+    return true;
+}
 /*
  * Function: getValidatedIntInput
  * Purpose: Get integer input with validation and range checking
@@ -589,21 +595,17 @@ int getValidatedIntInput(const string& prompt, int min, int max) {
  *   - prompt: Message to display
  * Returns: Non-empty string
  */
-string getValidatedStringInput(const string& prompt) {
-    // TODO: Implement string validation
-    // 1. Display prompt
-    // 2. Get input
-    // 3. Check if not empty
-    // 4. If empty, display error and repeat
-    // 5. Return valid string
+sstring getValidatedStringInput(const string& prompt) {
     string value;
     bool valid = false;
 
     while (!valid) {
         cout << prompt;
-        getline(cin, value);
-        
-        if (!value.empty()) {
+        if (!getline(cin, value)) {          // the input ended: stop the program
+            exit(0);
+        }
+
+        if (value.find_first_not_of(' ') != string::npos) {   // has at least one real character
             valid = true;
         } else {
             cout << "Error: Input cannot be empty!" << endl;
