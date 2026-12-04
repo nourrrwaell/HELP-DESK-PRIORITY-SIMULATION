@@ -17,6 +17,8 @@
 
 #include "HelpDesk.h"
 #include <iostream>
+#include <string>
+#include <cstdlib>
 #include <limits>
 using namespace std;
 
@@ -30,6 +32,8 @@ void runTests(HelpDesk& helpDesk);
 void clearInputBuffer();
 int getValidatedIntInput(const string& prompt, int min, int max);
 string getValidatedStringInput(const string& prompt);
+bool isAllDigits(const string& text);
+bool looksLikeEmail(const string& text);
 
 int main() {
     // 1. Display welcome message
@@ -595,7 +599,7 @@ int getValidatedIntInput(const string& prompt, int min, int max) {
  *   - prompt: Message to display
  * Returns: Non-empty string
  */
-sstring getValidatedStringInput(const string& prompt) {
+string getValidatedStringInput(const string& prompt) {
     string value;
     bool valid = false;
 
