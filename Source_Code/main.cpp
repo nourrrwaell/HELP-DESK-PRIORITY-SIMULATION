@@ -1,19 +1,4 @@
-/*
- * CS212 - Data Structures Project
- * Help Desk Priority Simulation
- * 
- * File: main.cpp
- * Main program file - Menu-driven interface
- * User interaction, input validation, and testing
- * 
- * Responsibilities:
- * - Display main menu
- * - Handle user input
- * - Call HelpDesk functions
- * - Validate all inputs
- * - Test all features
- * - Handle errors gracefully
- */
+
 
 #include "HelpDesk.h"
 #include <iostream>
